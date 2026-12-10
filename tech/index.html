@@ -25,12 +25,12 @@
         <p class="lede">
           <strong>ここ 15 年はウェブが中心です。</strong>フロントエンドからサーバー、インフラ、
           エッジまで一人で作って本番まで持っていきます。
-          いまは AI と組んだ進め方に寄せていて、扱える本数と領域が桁で変わりました。
+          いまは AI と組んだ進め方に寄せていて、一人で扱える本数と領域が大きく広がりました。
         </p>
         <ul class="points">
           <li>Cloudflare のエッジに約 30 ドメイン・120 以上の Workers を一人で本番運用。月間 1,000 万リクエスト規模</li>
           <li>6 段のパイプラインとメダリオン構成のデータレイクを、設計から運用まで自分で</li>
-          <li>画像推論をブラウザ ONNX ＋ サーバ GPU の 2 段で構成。882 枚で 95.0%</li>
+          <li>個人の基盤でも、到達範囲を絞るコンテナ構成・脆弱性の台帳・件数を突き合わせる日次のデータ処理を自分で運用</li>
           <li>GREE でオンプレから AWS への移行を 100 規模。Master/Slave の運用と引っ越しも</li>
           <li>AWS Certified Machine Learning Engineer – Associate</li>
           <li>AWS Certified AI Practitioner</li>
@@ -45,47 +45,24 @@
         <div class="entry">
           <h3>使い分けと、手放さない範囲</h3>
           <p>
-            設計は自分が 7 割、実装は生成とレビューに寄せ、検証は協働。この配分に落ち着きました。
+            設計は自分で持ち、実装は生成とレビューに寄せ、検証は協働。この配分に落ち着きました。
             設計を投げると崩れ、実装を全部自分で書くと遅い。
             AI が書いたコードは自分で読んで採否を決めています。
           </p>
           <ul class="points">
             <li>業務用語をコードの行番号と 1:1 で紐付けた用語集をモデルに読ませ、型の取り違えを止めた</li>
-            <li>開発フローの各段（PR 作成・実装・QA 依頼・green/blue デプロイ）を自作のスキルとして 15 本用意し、issue 番号を渡すと進む形に。進捗は機械可読の JSON</li>
+            <li>開発フローの各段（PR 作成・実装・QA 依頼・green/blue デプロイ）を自作のスキルとして十数本用意し、issue 番号を渡すと進む形に。進捗は機械可読の JSON</li>
             <li>PR の差分と issue の完了条件を突き合わせて、<strong>動作確認シートを HTML で自動生成</strong>。確認する URL も自動で並ぶ</li>
-            <li>過去 10 ヶ月分の issue・PR・レビューコメント・差分に現行ソースを加えて<strong>意味検索する RAG を自作</strong>。実装前に決定の経緯を引き、grep より先に当たりを付ける</li>
-            <li>追跡の運用負担が週 2〜3 時間から 15 分に</li>
+            <li>過去の issue・PR・レビューコメント・差分に現行ソースを加えて<strong>意味検索する RAG を自作</strong>。実装前に決定の経緯を引き、grep より先に当たりを付ける</li>
           </ul>
           <p class="stack">Claude Code · Cursor · Gemini · Perplexity · 自作スキル / CLI · 自作 RAG（voyage embedding + rerank） · 自作の多段レビュー</p>
         </div>
       </section>
 
-      <div class="breakout">
-        <div class="statline">
-          <div class="stat">
-            <span class="n">2倍以上</span>
-            <span class="l">8ヶ月のコミット数 / 直前7ヶ月比</span>
-          </div>
-          <div class="stat">
-            <span class="n">50+</span>
-            <span class="l">8ヶ月で手がけたプロジェクト（従来 1〜2）</span>
-          </div>
-          <div class="stat">
-            <span class="n">7</span>
-            <span class="l">新規に踏み込んだ領域</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="statline-note">
-        コミット数は指標として粗く、巨大な変更ほど 1 コミットに畳まれます。
-        意味があるのは、扱える本数と新規領域が桁で変わったことの方です。
-      </p>
-
       <!-- 動いているもの (Live Demo) -->
       <section>
         <h2>動いているもの</h2>
-        <p class="section-note">いま公開稼働している個人プロジェクト。数字はダッシュボードで live に確認できます。</p>
+        <p class="section-note">いま稼働している個人プロジェクト。</p>
 
         <div class="entry">
           <h3>paper-pipeline <span class="status on">稼働中</span></h3>
@@ -94,11 +71,11 @@
             大量のドキュメントを自動収集し、要素分解して段階的に構造化・検証・合成する文書処理基盤です。
           </p>
           <ul class="points">
-            <li>AI 推論の 4 段すべてを自宅のローカル LLM で完結。外部 API のコストはゼロ</li>
+            <li>AI 推論の段はすべて自宅のローカル LLM で完結。外部 API のコストはゼロ</li>
             <li>データレイクは bronze（生）→ silver（構造化）→ gold（配信できる形）の 3 層を自分で設計・実装</li>
             <li>層の実体は R2、処理の進行は PostgreSQL のステートマシン。データと進行を分離</li>
             <li>取り込み時に関連文書をまとめて LLM に渡し、合意点・矛盾・空白を合成（バッチの RAG）。クエリ時の生成は下流に分けています</li>
-            <li>出口は埋め込みベースの検索 API。常駐ワーカー 9 本と watchdog で運用</li>
+            <li>出口は埋め込みベースの検索 API。自宅の 2 台に段ごとの常駐ワーカーと watchdog を置いて運用</li>
           </ul>
         </div>
       </section>
@@ -106,21 +83,17 @@
       <div class="breakout">
         <div class="statline">
           <div class="stat">
-            <span class="n">8.4万件</span>
-            <span class="l">検証済み（継続増加中）</span>
+            <span class="n">28万件</span>
+            <span class="l">検証済み（2026-12 時点・継続増加中）</span>
           </div>
           <div class="stat">
-            <span class="n">3.9万件</span>
-            <span class="l">AI 合成済み（継続増加中）</span>
+            <span class="n">11.5万件</span>
+            <span class="l">AI 合成済み（2026-12 時点・継続増加中）</span>
           </div>
         </div>
       </div>
 
-      <p class="go">
-        <a class="link" href="https://paper-pipeline.ppn-hub.com/viewer" target="_blank" rel="noopener">Live Viewer →</a>
-        <a class="link" href="https://paper-pipeline.ppn-hub.com/docs" target="_blank" rel="noopener">/docs (OpenAPI) →</a>
-      </p>
-      <p class="stack">Cloudflare Workers · Ollama (llama4 MoE / llama3.1) · Neon · R2 · Hono / TS</p>
+      <p class="stack">Cloudflare Workers · Ollama (gemma4) · vLLM · Neon · R2 · Hono / TS</p>
 
       <p class="go">
         <a class="link" href="../dashboards/">ダッシュボード一覧 →</a>
@@ -129,7 +102,7 @@
       <!-- 個人プロジェクト -->
       <section>
         <h2>個人プロジェクト</h2>
-        <p class="section-note">エッジ・推論・モバイル。</p>
+        <p class="section-note">エッジ・推論・モバイル・セキュリティ・データ基盤。</p>
 
         <div class="entry">
           <h3>PPN — Planetary Prosperity Network</h3>
@@ -148,40 +121,108 @@
         </div>
 
         <div class="entry">
-          <h3>車両インパネの2段ハイブリッド推論</h3>
-          <p class="env">ブラウザ ONNX + サーバ GPU / 業務の空き時間に個人的に進めた取り組み</p>
-          <p>
-            車両の計器盤画像から状態を判定する推論を、2 段構成で組みました。
-          </p>
-          <ul class="points">
-            <li>ブラウザ上の ONNX（YOLOv8・5.8MB）で一次判定し、判断がつかない画像だけサーバの GPU で本推論</li>
-            <li>全部を GPU に投げる構成に比べ、処理を大きく削れる</li>
-            <li>検証データ 882 枚で精度 95.0%（混同行列つき）。ar_id 単位の 5-fold で測り直しても 94.9%（±2.4）</li>
-            <li>スマホで動くところまで作りましたが、本番には乗っていません</li>
-          </ul>
-          <p class="stack">YOLOv8 · ONNX Runtime Web · Python · GPU 推論</p>
-        </div>
-
-        <div class="entry">
           <h3>AI 推論ルーター</h3>
           <p class="env">マルチプロバイダ フェイルオーバー</p>
           <p>
-            用途に応じてローカル LLM（Mac Studio / 自作 PC の vLLM・Ollama）と
-            外部 API（Workers AI / Gemini / GPT / Claude）を適宜フェイルオーバー。
+            5 つのプロバイダ（Anthropic / Google / OpenAI / 自宅の Ollama / Workers AI）を
+            用途に応じて使い分け、落ちたら次へフェイルオーバー。
             ローカルで賄える処理はローカルに寄せてコストを下げ、必要なときだけ
             外部 API に振る設計。
           </p>
-          <p class="stack">TypeScript · Cloudflare Workers · ローカルLLM (Mac Studio / RTX 5080) · Workers AI · Gemini / GPT / Claude</p>
+          <p class="stack">TypeScript · Cloudflare Workers · Ollama · Workers AI · Claude / Gemini / GPT</p>
         </div>
 
         <div class="entry">
           <h3>green-path <span class="status">開発中</span></h3>
           <p class="env">カメラ × 植物認識 モバイルアプリ</p>
           <p>
-            カメラで植物を認識する Expo アプリ。端末側の Qwen3-VL 推論を試し、
-            精度が届かない場合は Workers AI にフォールバックするハイブリッド構成。
+            カメラで植物を認識する Expo アプリ。自宅の GPU で動かす Qwen3-VL で推論し、
+            届かない場合は Workers AI にフォールバックするハイブリッド構成。
           </p>
-          <p class="stack">React Native + Expo · ONNX · Workers AI</p>
+          <p class="stack">React Native + Expo · Qwen3-VL · Workers AI</p>
+        </div>
+
+        <div class="entry">
+          <h3>agent-org — エージェントを閉じ込める実行環境</h3>
+          <p class="env">個人環境で運用 / 非公開リポジトリ</p>
+          <p>
+            コーディングエージェントを常駐させるためのコンテナ群です。外に出られる道を 1 本に絞り、
+            その道を毎日自分で叩いて確かめる構成にしています。
+          </p>
+          <ul class="points">
+            <li>コンテナは外に出られない内部ネットワークに置き、外への通信は送信元ごとの許可リストを持つプロキシだけを通す</li>
+            <li>全コンテナを読み取り専用・ケーパビリティなし・非 root・no-new-privileges で動かし、docker.sock は渡さない</li>
+            <li>23 項目の侵入テストをデプロイ時と毎日走らせる。ここで VM の sshd がゲートウェイ経由で届くことを見つけ、ネットワークの設定で塞いだ</li>
+            <li>使っているパッケージを KEV・OSV と機械的に突き合わせ、Alpine のセキュリティ DB で誤検知を除く</li>
+            <li>コードは Claude Code が書き、設計と検証は自分</li>
+          </ul>
+          <p class="stack">Docker · Squid · Python · GitHub Actions · KEV / OSV</p>
+        </div>
+
+        <div class="entry">
+          <h3>脆弱性の台帳</h3>
+          <p class="env">個人環境で運用 / 非公開リポジトリ</p>
+          <p>
+            自宅の機器と個人のクラウドで見つけた脆弱性を、手で付ける台帳で管理しています。
+          </p>
+          <ul class="points">
+            <li>状態を 5 つに分け、状態ごとに書かなければならない項目を決めている</li>
+            <li>優先度ごとの対応期限（P1 48 時間・P2 2 週間・P3 月次。暫定）を置き、スクリプトで期限と状態の一覧を出す</li>
+            <li>公開しているのは仕組みだけで、台帳の中身は出していません</li>
+          </ul>
+          <p class="stack">YAML · Python</p>
+        </div>
+
+        <div class="entry">
+          <h3>r2-medallion <span class="status on">公開中</span></h3>
+          <p class="env">日次のメダリオン処理 / 同じ設計を本番で運用し、その中核を公開</p>
+          <p>
+            API の各リクエストの記録（R2 上の JSONL）を、Cloudflare の Workflows・Pipelines・R2 Data Catalog・R2 SQL だけで
+            Iceberg の silver / gold テーブルにする日次の処理です。外部の計算資源もウェアハウスも使いません。
+          </p>
+          <ul class="points">
+            <li>日ごとに件数を 3 通りに突き合わせ、テーブルに入った件数を R2 SQL で数え直す</li>
+            <li>再送で同じ日が二重に入ったのをこの突き合わせで検知し、進捗の印と行 ID で冪等にした</li>
+            <li>2026-01 から毎日の記録が欠けずに続いている。240 日分を backfill で検証</li>
+          </ul>
+          <p class="go"><a class="link" href="https://github.com/dkurokawa/r2-medallion" target="_blank" rel="noopener">GitHub →</a></p>
+          <p class="stack">Cloudflare Workflows · Pipelines · R2 Data Catalog · R2 SQL · Apache Iceberg · TypeScript</p>
+        </div>
+
+        <div class="entry">
+          <h3>maritime-lake <span class="status on">公開中</span></h3>
+          <p class="env">海運の公開データのデータレイク / 手元で再現できる形まで</p>
+          <p>
+            IMF PortWatch のチョークポイント（紅海の迂回など）のデータを、DuckDB で bronze / silver / gold に積むリポジトリです。
+          </p>
+          <ul class="points">
+            <li>層ごとの品質チェックと、層をまたいだ件数の一致の確認</li>
+            <li>CI は Python 3.12 / 3.13 で ruff・mypy（strict）・テストを回し、カバレッジは 99% 台</li>
+            <li>定期実行はデータ元の利用規約を読んで止め、許可を問い合わせている</li>
+          </ul>
+          <p class="go"><a class="link" href="https://github.com/dkurokawa/maritime-lake" target="_blank" rel="noopener">GitHub →</a></p>
+          <p class="stack">Python · DuckDB · GitHub Actions</p>
+        </div>
+
+        <div class="entry">
+          <h3>ppn-hub-free-mcp <span class="status on">稼働中</span></h3>
+          <p class="env">キーなしで試せる読み取り専用の MCP / 一人で本番運用</p>
+          <p>
+            PPN の API を、登録もキーもなしに MCP クライアントから試せる入口です。
+            誰でも叩ける入口なので、使える範囲と量を先に絞っています。
+          </p>
+          <ul class="points">
+            <li>許可リストにある GET だけを通す（30 API・208 エンドポイント）</li>
+            <li>IP ごとの上限（毎分 10 回・1 日 100 単位）と、全体の 1 日の上限。上流が失敗した分は返す</li>
+            <li>24 時間に失敗が 20 回、または探索が 30 回を超えた IP は止める。IP はソルト付きのハッシュでだけ持つ</li>
+            <li>カウンタの障害時は通し、ソルトが無いときは止める。どちらに倒すかを場所ごとに決めている</li>
+          </ul>
+          <div class="cmd">
+            <code>claude mcp add --transport http ppn-free https://mcp-free.ppn-hub.com/mcp</code>
+            <button class="copy-btn" onclick="copyToClipboard('claude mcp add --transport http ppn-free https://mcp-free.ppn-hub.com/mcp', this)">コピー</button>
+          </div>
+          <p class="go"><a class="link" href="https://github.com/dkurokawa/ppn-hub-free-mcp" target="_blank" rel="noopener">GitHub →</a></p>
+          <p class="stack">Cloudflare Workers · Durable Objects · KV · MCP · TypeScript</p>
         </div>
 
       </section>
@@ -192,18 +233,12 @@
         <p class="section-note">直近を中心に。</p>
 
         <div class="entry">
-          <h3>中古車売買マッチング BtoBtoC 業 <span class="status on">現職</span></h3>
+          <h3>BtoBtoC のマッチング事業 <span class="status on">現職</span></h3>
           <p class="env">2024/08〜 / リードエンジニア</p>
           <p>
-            画像査定を用いた中古車オークションプラットフォームの開発・運用。
+            アプリケーションから AWS 上のデータ基盤まで、設計と実装を担当。
           </p>
-          <ul class="points">
-            <li>分析基盤を単独で立ち上げ。本番 RDS のスナップショットを起点に S3（Parquet）→ Glue カタログ → Athena まで経路をつなぎ、テーブル定義 8 本とパーティション設計、分析 SQL まで自分で。日次で回す自動化までは至っていない</li>
-            <li>QuickSight の唯一の AUTHOR として、複数領域の分析ダッシュボードを継続制作。オークション・査定・入出金・CS 応答・開発 KPI</li>
-            <li>バイク版のデータ基盤整備では技術リードとして若手に指導</li>
-            <li>MySQL 8.0 → 8.4 の、止めずに上げる検証手順を提案</li>
-          </ul>
-          <p class="stack">Next.js · TypeScript · AWS（RDS / S3 / Glue / Athena / QuickSight / ECS） · AI 推論</p>
+          <p class="stack">Next.js · TypeScript · Python · AWS · Terraform</p>
         </div>
 
         <div class="entry">
@@ -223,13 +258,16 @@
             止められないサービスを、フロントエンドからサーバーサイド・インフラまで横断して開発・運用。
           </p>
           <ul class="points">
-            <li>オンプレから AWS への移行を 100 規模。設計をゼロから引いたのではなく実行側で、止めないことと戻せる状態を保つことに気を使った</li>
-            <li>Xen ホスト 5 台の保守。電源故障を踏んだがフェイルオーバーで表面上は無停止</li>
-            <li>Master/Slave 構成の DB 運用と Master の引っ越し</li>
-            <li>前段に分散 KVS（flare）を挟み DB へのクエリを単純な参照に限定する負荷設計。その構造を理解した上で、制約の中で実装と運用改善</li>
-            <li>flare で複合キーの設計、期限が設定されず消えないレコードの解析と掃除、肥大化した全件キャッシュの個別化。DynamoDB と同種の KVS</li>
+            <li>月次イベントの運用をエンジニア不要のセルフサービスにし、エンジニアの工数を月約 6 日からほぼゼロに。部署の MVP</li>
+            <li>docomo の dゲームとの連携を単独で設計・実装。分岐を設定に集約しておいたため、提携解消時の撤収もほかのメンバーで円滑に済んだ</li>
+            <li>集計バッチをマルチプロセスに改修し、Prometheus / Grafana でジョブの成否・遅延・負荷を監視</li>
+            <li>行動ログを Treasure Data へ送り、Presto / Hive で引ける状態を整備</li>
+            <li>期限が設定されず消えないキャッシュ（flare）のレコードを解析して削除し、原因のクラスを修正</li>
+            <li>オンプレから AWS への移行を 100 規模。Master/Slave 構成の DB 運用と Master の引っ越し</li>
+            <li>社内の 360 度評価システムを、人事部へのヒアリングから設計・構築（エンジニア 5 名を統括）</li>
+            <li>担当した iOS / Unity のタイトルが App Store 無料アプリ総合ランキング 1 位</li>
           </ul>
-          <p class="stack">PHP · Unity / iOS · flare（分散KVS、DynamoDB と同種） · AWS · MySQL</p>
+          <p class="stack">PHP · Unity / iOS · flare（memcached 互換の KVS） · AWS · MySQL · Prometheus / Grafana · Treasure Data</p>
         </div>
       </section>
 
@@ -242,20 +280,19 @@
       <div class="breakout">
         <table class="spec">
           <tr>
-            <td class="k">2011〜2012</td>
+            <td class="k">2011</td>
             <td>
-              <div class="org">株式会社FEYNMAN（→ GREE が買収）</div>
+              <div class="org">株式会社FEYNMAN（→ GREE へ事業譲渡）</div>
               <div class="role">iOS / Android アプリ開発。Gifu・iPhone Camp（パソナテック運営）修了後に採用。</div>
             </td>
           </tr>
           <tr>
-            <td class="k">2005〜2010</td>
+            <td class="k">2005〜2009</td>
             <td>
-              <div class="org">アデコ（派遣）— トヨタ系 CAE / 自動車向け受託開発</div>
+              <div class="org">アデコ（派遣 SE）— トヨタ系の内製ツール / プレカット向けソフト</div>
               <div class="role">
-                トヨタコミュニケーションシステムにて、衝突安全 CAE のプリプロセッサ移植・近代化プロジェクトに参画（差分指摘・品質統括）。
-                ほか MATLAB 運用の補助ツール開発、プレカットデータ編集ソフト開発など。
-                人命に関わる現場のシビアさを肌で経験。
+                トヨタコミュニケーションシステムにて、トヨタ内製ツールの新版の受け入れ（旧版を正として差分を判定し、協力会社 4 社の納品物に改修を指示）。
+                ほか MATLAB 補助ツールの改修、住宅プレカット向けデータ編集ソフト（OpenGL）の開発。
               </div>
             </td>
           </tr>
@@ -305,20 +342,6 @@
         <h2>公開中の OSS・ツール</h2>
 
         <div class="entry">
-          <h3>Portman <span class="status">開発中</span></h3>
-          <p class="env">CLI ツール (macOS / Linux)</p>
-          <p>
-            開発環境のポート競合を防ぎ、プロジェクト間でポート番号を自動調停。
-            Claude Code との連携も検証済み。
-          </p>
-          <div class="cmd">
-            <code>brew install dkurokawa/tap/portman</code>
-            <button class="copy-btn" onclick="copyToClipboard('brew install dkurokawa/tap/portman', this)">コピー</button>
-          </div>
-          <p class="go"><a class="link" href="https://github.com/dkurokawa/portman" target="_blank" rel="noopener">GitHub →</a></p>
-        </div>
-
-        <div class="entry">
           <h3>check-nc-licenses <span class="status on">公開中</span></h3>
           <p class="env">npm パッケージ</p>
           <p>
@@ -358,7 +381,7 @@
         <div class="entry">
           <h3>その他の公開リポジトリ</h3>
           <p class="env">GitHub @dkurokawa</p>
-          <p>nanobase-examples（PPN nanobase 使用例）など。</p>
+          <p>上に挙げたもののほか、小さなツールや使用例のリポジトリ。</p>
           <p class="go"><a class="link" href="https://github.com/dkurokawa" target="_blank" rel="noopener">GitHub 一覧 →</a></p>
         </div>
       </section>
@@ -373,15 +396,15 @@
         <table class="spec">
           <tr>
             <td class="k">Mac Studio M3 Ultra</td>
-            <td class="role">unified memory 512GB — 本番推論（llama4:128x17b / gpt-oss:120b / devstral / qwen3-coder 等）</td>
+            <td class="role">unified memory 512GB — 文書処理パイプラインの推論段と常駐ワーカー（gemma4 / gpt-oss:120b / qwen3-coder-next ほか）</td>
           </tr>
           <tr>
             <td class="k">自作 PC (Linux)</td>
-            <td class="role">Ryzen 5 7600X3D / 64GB / RTX 5080 — vLLM (Llama-3.1-8B) / Ollama / YOLO / BERT 学習を systemd 常駐</td>
+            <td class="role">Ryzen 5 7600X3D / 64GB / RTX 5080 — vLLM / Ollama の推論と、YOLO などの学習</td>
           </tr>
           <tr>
             <td class="k">Mac mini M4 Pro</td>
-            <td class="role">unified memory 64GB — 8B クラスのバックアップ推論 + 主開発機</td>
+            <td class="role">unified memory 64GB — 文書処理パイプラインの取り込み・選別・抽出の常駐ワーカー</td>
           </tr>
         </table>
       </div>

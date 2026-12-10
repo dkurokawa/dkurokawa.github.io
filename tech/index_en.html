@@ -25,12 +25,12 @@
         <p class="lede">
           <strong>The last 15 years have been mostly web.</strong> Front end, server, infrastructure and the
           edge, built on my own and taken through to production.
-          These days I design alongside AI, and the number of things I can carry has changed by an order of magnitude.
+          These days I design alongside AI, and what I can carry on my own has grown a great deal.
         </p>
         <ul class="points">
           <li>Around 30 domains and 120+ Workers on Cloudflare's global edge, operated solo. Roughly 10 million requests a month</li>
           <li>A 6-stage pipeline and a medallion data lake, designed and operated by me</li>
-          <li>Image inference in two stages, browser ONNX plus server GPU. 95.0% on 882 images</li>
+          <li>On my own infrastructure too, I run a locked-down container setup, a vulnerability ledger, and daily data jobs that reconcile their own counts</li>
           <li>At GREE, on-premises to AWS migrations on the order of 100. Master/Slave operation and migrations</li>
           <li>AWS Certified Machine Learning Engineer – Associate</li>
           <li>AWS Certified AI Practitioner</li>
@@ -45,47 +45,24 @@
         <div class="entry">
           <h3>What I hand over, and what I keep</h3>
           <p>
-            I hold about 70% of the design layer, lean on generation and review for implementation,
+            I keep the design, lean on generation and review for implementation,
             and treat verification as joint work. <strong>Hand off the design and it falls apart;
             write every line myself and it's slow.</strong> I read the code AI writes and decide what to keep.
           </p>
           <ul class="points">
             <li>A glossary mapping domain terms to specific line numbers, read by the model, stopped the type mix-ups</li>
-            <li>Each step of the dev flow (opening PRs, implementing, filing QA requests, green/blue deploys) is one of 15 skills I wrote; hand it an issue number and it moves. Progress kept as machine-readable JSON</li>
+            <li>Each step of the dev flow (opening PRs, implementing, filing QA requests, green/blue deploys) is one of a dozen-plus skills I wrote; hand it an issue number and it moves. Progress kept as machine-readable JSON</li>
             <li>PR diffs are matched against the issue's acceptance criteria to <strong>generate a QA checklist as HTML</strong>, with the URLs to check listed automatically</li>
-            <li>Ten months of issues, PRs, review comments and diffs, plus the current source, <strong>indexed in a RAG I built</strong> for semantic search. I pull the history behind a decision before implementing, ahead of reaching for grep</li>
-            <li>Tracking overhead went from 2–3 hours a week to 15 minutes</li>
+            <li>Past issues, PRs, review comments and diffs, plus the current source, <strong>indexed in a RAG I built</strong> for semantic search. I pull the history behind a decision before implementing, ahead of reaching for grep</li>
           </ul>
           <p class="stack">Claude Code · Cursor · Gemini · Perplexity · my own skills / CLI · my own RAG (voyage embedding + rerank) · a homegrown multi-stage review</p>
         </div>
       </section>
 
-      <div class="breakout">
-        <div class="statline">
-          <div class="stat">
-            <span class="n">2×+</span>
-            <span class="l">commits over 8 months vs. the prior 7</span>
-          </div>
-          <div class="stat">
-            <span class="n">50+</span>
-            <span class="l">projects worked on in 8 months (was 1–2)</span>
-          </div>
-          <div class="stat">
-            <span class="n">7</span>
-            <span class="l">areas newly taken on</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="statline-note">
-        Commit count is a coarse measure: the bigger the change, the more it collapses into one commit.
-        What matters is that the number of things I can carry, and the new ground, changed by an order of magnitude.
-      </p>
-
       <!-- Live demo -->
       <section>
         <h2>Running now</h2>
-        <p class="section-note">Personal projects currently live in production. Numbers can be checked live on the dashboard.</p>
+        <p class="section-note">Personal projects running now.</p>
 
         <div class="entry">
           <h3>paper-pipeline <span class="status on">running</span></h3>
@@ -95,11 +72,11 @@
             verifies and synthesizes them stage by stage.
           </p>
           <ul class="points">
-            <li>All four inference stages run on local LLMs at home. External API cost is zero</li>
+            <li>Every inference stage runs on local LLMs at home. External API cost is zero</li>
             <li>The lake is a medallion of bronze (raw) → silver (structured) → gold (ready to serve), designed and implemented by me</li>
             <li>Layers live in R2, processing state in a PostgreSQL state machine. Data and progress kept separate</li>
             <li>At ingest, related documents are gathered and passed to an LLM to synthesize consensus, contradictions and gaps (batch RAG). Query-time generation is left downstream</li>
-            <li>The exit is an embedding-based search API. Nine resident workers and a watchdog</li>
+            <li>The exit is an embedding-based search API. Resident workers per stage and a watchdog, on two machines at home</li>
           </ul>
         </div>
       </section>
@@ -107,21 +84,17 @@
       <div class="breakout">
         <div class="statline">
           <div class="stat">
-            <span class="n">84k</span>
-            <span class="l">documents verified (and growing)</span>
+            <span class="n">280k</span>
+            <span class="l">documents verified (as of 2026-12, and growing)</span>
           </div>
           <div class="stat">
-            <span class="n">39k</span>
-            <span class="l">AI-synthesized (and growing)</span>
+            <span class="n">115k</span>
+            <span class="l">AI-synthesized (as of 2026-12, and growing)</span>
           </div>
         </div>
       </div>
 
-      <p class="go">
-        <a class="link" href="https://paper-pipeline.ppn-hub.com/viewer" target="_blank" rel="noopener">Live Viewer →</a>
-        <a class="link" href="https://paper-pipeline.ppn-hub.com/docs" target="_blank" rel="noopener">/docs (OpenAPI) →</a>
-      </p>
-      <p class="stack">Cloudflare Workers · Ollama (llama4 MoE / llama3.1) · Neon · R2 · Hono / TS</p>
+      <p class="stack">Cloudflare Workers · Ollama (gemma4) · vLLM · Neon · R2 · Hono / TS</p>
 
       <p class="go">
         <a class="link" href="../dashboards/">Live dashboards index →</a>
@@ -130,7 +103,7 @@
       <!-- Personal projects -->
       <section>
         <h2>Personal projects</h2>
-        <p class="section-note">Edge, inference, mobile.</p>
+        <p class="section-note">Edge, inference, mobile, security, data platforms.</p>
 
         <div class="entry">
           <h3>PPN — Planetary Prosperity Network</h3>
@@ -149,39 +122,107 @@
         </div>
 
         <div class="entry">
-          <h3>Two-stage hybrid inference on vehicle dashboards</h3>
-          <p class="env">Browser ONNX + server GPU / taken on personally, in slack time at work</p>
-          <p>
-            Inference that reads vehicle instrument-panel images, built in two stages.
-          </p>
-          <ul class="points">
-            <li>A first pass in the browser on ONNX (YOLOv8, 5.8MB); only the images it can't settle go to the server GPU</li>
-            <li>Against sending everything to the GPU, that cuts the work substantially</li>
-            <li>95.0% on 882 validation images with a confusion matrix. 94.9% (±2.4) when re-measured with 5-fold splits grouped by ar_id</li>
-            <li>It ran on a phone, but never went to production</li>
-          </ul>
-          <p class="stack">YOLOv8 · ONNX Runtime Web · Python · GPU inference</p>
-        </div>
-
-        <div class="entry">
           <h3>AI inference router</h3>
           <p class="env">Multi-provider failover</p>
           <p>
-            Routes each job — as appropriate — between local LLMs (vLLM / Ollama on the Mac Studio and
-            a custom PC) and external APIs (Workers AI / Gemini / GPT / Claude), failing over as needed.
+            Chooses among five providers (Anthropic / Google / OpenAI / Ollama at home / Workers AI) by job,
+            failing over to the next when one goes down.
             Work that local LLMs can handle stays local to keep costs down; external APIs take the rest.
           </p>
-          <p class="stack">TypeScript · Cloudflare Workers · Local LLM (Mac Studio / RTX 5080) · Workers AI · Gemini / GPT / Claude</p>
+          <p class="stack">TypeScript · Cloudflare Workers · Ollama · Workers AI · Claude / Gemini / GPT</p>
         </div>
 
         <div class="entry">
           <h3>green-path <span class="status">in development</span></h3>
           <p class="env">Camera × plant recognition, mobile app</p>
           <p>
-            An Expo app that recognizes plants through the camera. Trying on-device Qwen3-VL inference,
-            falling back to Workers AI when accuracy falls short — a hybrid setup.
+            An Expo app that recognizes plants through the camera. Inference runs on Qwen3-VL on a GPU at home,
+            falling back to Workers AI when it falls short — a hybrid setup.
           </p>
-          <p class="stack">React Native + Expo · ONNX · Workers AI</p>
+          <p class="stack">React Native + Expo · Qwen3-VL · Workers AI</p>
+        </div>
+
+        <div class="entry">
+          <h3>agent-org — a locked-down runtime for agents</h3>
+          <p class="env">Run on my own infrastructure / private repository</p>
+          <p>
+            A set of containers for keeping coding agents resident. There is one way out, and I probe that
+            way out myself every day.
+          </p>
+          <ul class="points">
+            <li>Containers sit on an internal network with no route out; egress goes only through a proxy with a per-source allowlist</li>
+            <li>Every container runs read-only, with all capabilities dropped, as non-root, with no-new-privileges, and without docker.sock</li>
+            <li>A 23-check penetration test runs at deploy and daily. It found the VM's sshd reachable through the gateway, which I closed in the network settings</li>
+            <li>Installed packages are matched mechanically against KEV and OSV, with false positives removed using Alpine's security database</li>
+            <li>Claude Code writes the code; the design and the verification are mine</li>
+          </ul>
+          <p class="stack">Docker · Squid · Python · GitHub Actions · KEV / OSV</p>
+        </div>
+
+        <div class="entry">
+          <h3>Vulnerability ledger</h3>
+          <p class="env">Run on my own infrastructure / private repository</p>
+          <p>
+            Vulnerabilities found on my home machines and personal cloud accounts, tracked in a hand-kept ledger.
+          </p>
+          <ul class="points">
+            <li>Five states, each with the fields that must be filled in before moving to it</li>
+            <li>Response deadlines by priority (P1 48 hours, P2 two weeks, P3 monthly; provisional), with a script that lists state and deadline</li>
+            <li>Only the mechanism is public; the ledger's contents are not</li>
+          </ul>
+          <p class="stack">YAML · Python</p>
+        </div>
+
+        <div class="entry">
+          <h3>r2-medallion <span class="status on">published</span></h3>
+          <p class="env">Daily medallion job / the same design runs in production, with its core published</p>
+          <p>
+            A daily job that turns per-request API records (JSONL in R2) into Iceberg silver / gold tables using only
+            Cloudflare Workflows, Pipelines, R2 Data Catalog and R2 SQL. No external compute, no separate warehouse.
+          </p>
+          <ul class="points">
+            <li>Each day reconciles its counts three ways, then re-counts what landed in the tables with R2 SQL</li>
+            <li>That reconciliation caught a day loaded twice by a retry; progress markers and row IDs made it idempotent</li>
+            <li>A daily record has run without a gap since 2026-01. 240 days verified by backfill</li>
+          </ul>
+          <p class="go"><a class="link" href="https://github.com/dkurokawa/r2-medallion" target="_blank" rel="noopener">GitHub →</a></p>
+          <p class="stack">Cloudflare Workflows · Pipelines · R2 Data Catalog · R2 SQL · Apache Iceberg · TypeScript</p>
+        </div>
+
+        <div class="entry">
+          <h3>maritime-lake <span class="status on">published</span></h3>
+          <p class="env">Data lake on open maritime data / reproducible locally</p>
+          <p>
+            Chokepoint data from IMF PortWatch (Red Sea rerouting and more), layered into bronze / silver / gold with DuckDB.
+          </p>
+          <ul class="points">
+            <li>Quality checks per layer, and row counts confirmed to match across layers</li>
+            <li>CI on Python 3.12 / 3.13 with ruff, mypy (strict) and tests; coverage above 99%</li>
+            <li>Scheduled runs are off after reading the data source's terms; I have asked for permission</li>
+          </ul>
+          <p class="go"><a class="link" href="https://github.com/dkurokawa/maritime-lake" target="_blank" rel="noopener">GitHub →</a></p>
+          <p class="stack">Python · DuckDB · GitHub Actions</p>
+        </div>
+
+        <div class="entry">
+          <h3>ppn-hub-free-mcp <span class="status on">running</span></h3>
+          <p class="env">Keyless, read-only MCP / operated solo in production</p>
+          <p>
+            An entry point for trying PPN's APIs from any MCP client with no signup and no key.
+            Since anyone can call it, what it allows and how much are narrowed up front.
+          </p>
+          <ul class="points">
+            <li>Only allowlisted GET endpoints pass (30 APIs, 208 endpoints)</li>
+            <li>Per-IP limits (10 a minute, 100 units a day) and a global daily cap. Units are refunded when the upstream fails</li>
+            <li>An IP with more than 20 failures or 30 probes in 24 hours is blocked. IPs are kept only as salted hashes</li>
+            <li>If the counters are down it lets traffic through; if the salt is missing it stops. Which way to fail is decided per component</li>
+          </ul>
+          <div class="cmd">
+            <code>claude mcp add --transport http ppn-free https://mcp-free.ppn-hub.com/mcp</code>
+            <button class="copy-btn" onclick="copyToClipboard('claude mcp add --transport http ppn-free https://mcp-free.ppn-hub.com/mcp', this)">copy</button>
+          </div>
+          <p class="go"><a class="link" href="https://github.com/dkurokawa/ppn-hub-free-mcp" target="_blank" rel="noopener">GitHub →</a></p>
+          <p class="stack">Cloudflare Workers · Durable Objects · KV · MCP · TypeScript</p>
         </div>
 
       </section>
@@ -192,18 +233,12 @@
         <p class="section-note">Recent roles first.</p>
 
         <div class="entry">
-          <h3>Used-car B2B2C marketplace company <span class="status on">current</span></h3>
+          <h3>B2B2C matching business <span class="status on">current</span></h3>
           <p class="env">2024/08— / Lead Engineer</p>
           <p>
-            Development and operation of a used-car auction platform built on image-based assessment.
+            Design and implementation from the application through the data platform on AWS.
           </p>
-          <ul class="points">
-            <li>Stood up the analytics platform on my own: production RDS snapshots to S3 (Parquet), catalogued with Glue, queried through Athena. Wrote the 8 table definitions, the partition design and the analytical SQL myself. Stopped short of a daily automated run</li>
-            <li>Sole QuickSight AUTHOR, producing analytics dashboards across multiple domains: auctions, assessment, escrow payments, CS response, development KPIs</li>
-            <li>Led the motorcycle-side data work technically, coaching a junior engineer</li>
-            <li>Proposed the verification procedure for the MySQL 8.0 → 8.4 upgrade without downtime</li>
-          </ul>
-          <p class="stack">Next.js · TypeScript · AWS (RDS / S3 / Glue / Athena / QuickSight / ECS) · AI inference</p>
+          <p class="stack">Next.js · TypeScript · Python · AWS · Terraform</p>
         </div>
 
         <div class="entry">
@@ -223,13 +258,16 @@
             Built and operated services that could not go down, across frontend, server-side, and infrastructure.
           </p>
           <ul class="points">
-            <li>On-premises to AWS migrations on the order of 100. Not drawing the architecture from scratch but on the execution side, where not dropping traffic during cutover and keeping a way back is what matters</li>
-            <li>Maintained five Xen hosts. A power-supply failure was absorbed by failover with no visible outage</li>
-            <li>Ran Master/Slave DBs and performed Master migrations by hand</li>
-            <li>A load design with a distributed KVS (flare) in front, keeping DB queries to simple reads. I understood that structure and worked inside its constraints</li>
-            <li>On flare: composite key design, clearing records that never expired because no TTL was set, breaking up an oversized full-table cache. The same kind of KVS as DynamoDB</li>
+            <li>Turned monthly-event operations into self-service that needs no engineer, cutting engineering time from about 6 days a month to almost none. Department MVP</li>
+            <li>Designed and built the docomo d-Game integration on my own. Branching was kept in configuration, so when the partnership ended other members wound it down smoothly</li>
+            <li>Reworked aggregation batches into multi-process jobs, monitoring success, delay and load with Prometheus / Grafana</li>
+            <li>Sent behavior logs to Treasure Data and made them queryable with Presto / Hive</li>
+            <li>Analyzed and deleted cache (flare) records that never expired because no TTL was set, and fixed the class that caused them</li>
+            <li>On-premises to AWS migrations on the order of 100. Ran Master/Slave DBs and moved Masters</li>
+            <li>Designed and built an internal 360-degree review system from interviews with HR (leading 5 engineers)</li>
+            <li>An iOS / Unity title I worked on reached #1 overall among free apps on the App Store</li>
           </ul>
-          <p class="stack">PHP · Unity / iOS · flare (distributed KVS, same family as DynamoDB) · AWS · MySQL</p>
+          <p class="stack">PHP · Unity / iOS · flare (memcached-compatible KVS) · AWS · MySQL · Prometheus / Grafana · Treasure Data</p>
         </div>
       </section>
 
@@ -242,21 +280,20 @@
       <div class="breakout">
         <table class="spec">
           <tr>
-            <td class="k">2011—2012</td>
+            <td class="k">2011</td>
             <td>
-              <div class="org">FEYNMAN Inc. (later acquired by GREE)</div>
+              <div class="org">FEYNMAN Inc. (business transferred to GREE)</div>
               <div class="role">iOS / Android app development. Hired after completing iPhone Camp in Gifu (run by Pasona Tech).</div>
             </td>
           </tr>
           <tr>
-            <td class="k">2005—2010</td>
+            <td class="k">2005—2009</td>
             <td>
-              <div class="org">Adecco (dispatch) — Toyota-affiliated CAE / automotive contract development</div>
+              <div class="org">Adecco (dispatched SE) — Toyota in-house tools / pre-cut software</div>
               <div class="role">
-                At Toyota Communication Systems, worked on the porting and modernization of a crash-safety
-                CAE preprocessor (diff review, quality control). Also built MATLAB support tooling and
-                pre-cut data editing software. Experienced first-hand the rigor of a field where human
-                lives are at stake.
+                At Toyota Communication Systems, acceptance of a new version of a Toyota in-house tool: judging
+                differences against the old version as the reference, and directing fixes to four vendors.
+                Also revised MATLAB support tooling and built pre-cut data editing software (OpenGL).
               </div>
             </td>
           </tr>
@@ -306,20 +343,6 @@
         <h2>Open-source &amp; tools</h2>
 
         <div class="entry">
-          <h3>Portman <span class="status">in development</span></h3>
-          <p class="env">CLI tool (macOS / Linux)</p>
-          <p>
-            Prevents port conflicts in development environments and auto-arbitrates port numbers across
-            projects. Integration with Claude Code verified.
-          </p>
-          <div class="cmd">
-            <code>brew install dkurokawa/tap/portman</code>
-            <button class="copy-btn" onclick="copyToClipboard('brew install dkurokawa/tap/portman', this)">copy</button>
-          </div>
-          <p class="go"><a class="link" href="https://github.com/dkurokawa/portman" target="_blank" rel="noopener">GitHub →</a></p>
-        </div>
-
-        <div class="entry">
           <h3>check-nc-licenses <span class="status on">published</span></h3>
           <p class="env">npm package</p>
           <p>
@@ -359,7 +382,7 @@
         <div class="entry">
           <h3>Other public repositories</h3>
           <p class="env">GitHub @dkurokawa</p>
-          <p>nanobase-examples (usage examples for PPN nanobase) and more.</p>
+          <p>Small tools and usage-example repositories beyond those above.</p>
           <p class="go"><a class="link" href="https://github.com/dkurokawa" target="_blank" rel="noopener">All repositories →</a></p>
         </div>
       </section>
@@ -374,15 +397,15 @@
         <table class="spec">
           <tr>
             <td class="k">Mac Studio M3 Ultra</td>
-            <td class="role">unified memory 512GB — production inference (llama4:128x17b / gpt-oss:120b / devstral / qwen3-coder, etc.)</td>
+            <td class="role">unified memory 512GB — inference stages and resident workers of the document pipeline (gemma4 / gpt-oss:120b / qwen3-coder-next and others)</td>
           </tr>
           <tr>
             <td class="k">Custom PC (Linux)</td>
-            <td class="role">Ryzen 5 7600X3D / 64GB / RTX 5080 — vLLM (Llama-3.1-8B) / Ollama / YOLO / BERT training as systemd services</td>
+            <td class="role">Ryzen 5 7600X3D / 64GB / RTX 5080 — vLLM / Ollama inference, and training such as YOLO</td>
           </tr>
           <tr>
             <td class="k">Mac mini M4 Pro</td>
-            <td class="role">unified memory 64GB — 8B-class backup inference + main development machine</td>
+            <td class="role">unified memory 64GB — resident workers for the document pipeline's ingest, screening and extraction</td>
           </tr>
         </table>
       </div>
